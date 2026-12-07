@@ -24,6 +24,7 @@
   "description": "iOS 中文输入法，支持全拼（26键、9键）、微软/小鹤/自然码/搜狗/智能ABC/拼音加加/紫光/国标双拼、五笔86、粤拼、手写和语音输入，也能输入日文。输入在手机本地完成，键盘不联网，不上传输入内容；没有账号、广告和内购。",
   "featureList": [
     "整句输入",
+    "本机神经网络整句排序",
     "逐字改选",
     "中英混输",
     "全拼 26键/9键",
@@ -141,6 +142,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "能。乐言输入法支持连续输入一整句拼音，按整句给出候选，例如双拼 vu vs yn si de uu ru fa 的首选是「注重隐私的输入法」。首选里个别字不对时，点击这个字就能单独替换，其余部分无需重新选择。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "乐言输入法的整句输入准吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "乐言输入法用统计语言模型和 Transformer 神经网络两层模型给整句排序，并参考光标前的上文。在人民日报语料测试集上，乐言输入法的单字准确率约 96%，整句首选完全正确约 80%。全部计算都在手机本地完成。"
       }
     },
     {
@@ -433,6 +442,12 @@
   .card h3 { font-size: 18px; margin: 0 0 6px; }
   .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
+  /* Engine */
+  .stat { text-align: center; margin-top: 48px; }
+  .stat b { display: block; font-size: clamp(56px, 8vw, 80px); line-height: 1; color: var(--accent); letter-spacing: -.02em; }
+  .stat .label { font-size: 20px; font-weight: 600; margin: 12px 0 6px; }
+  .stat .src { font-size: 14px; color: var(--muted); margin: 0; }
+
   /* Privacy */
   .privacy { border-radius: 36px; padding: 72px 48px; text-align: center; color: #f5f5f7;
              background: radial-gradient(800px 400px at 50% 0%, #1f4f7a, transparent 70%), #08111b; }
@@ -607,6 +622,25 @@
     </div>
   </section>
 
+  <section id="engine" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">本机 AI 整句引擎</p>
+        <h2>更懂你要说的话</h2>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ico"><b>AI</b></div><h3>两层模型</h3><p>先由统计语言模型在 26 万词的词典里排出候选整句，再由 Transformer 神经网络按整句意思重新排序。Transformer 和如今的 AI 大模型是同一类结构。</p></div>
+        <div class="card"><div class="ico"><b>文</b></div><h3>联系上文</h3><p>参考光标前已经输入的内容，同样的拼音，放在不同的句子里，首选也会不同。</p></div>
+        <div class="card"><div class="ico"><b>机</b></div><h3>本机运行</h3><p>神经网络压缩到约 7MB，在手机上离线运行；每次按键，整句都实时重新计算。不联网，不上传输入内容。</p></div>
+      </div>
+      <div class="stat">
+        <b>96%</b>
+        <p class="label">单字准确率</p>
+        <p class="src">在人民日报语料测试集（约 2000 句）上，连续输入整句拼音测得</p>
+      </div>
+    </div>
+  </section>
+
   <section id="languages">
     <div class="wrap">
       <div class="head">
@@ -754,6 +788,7 @@
         <details><summary>iPhone 上有不联网的中文输入法吗？</summary><p>有。乐言输入法的键盘不联网，拼音解码、联想、手写识别和语音识别都在手机本地完成，输入内容不会上传。</p></details>
         <details><summary>乐言输入法需要开启“完全访问”吗？</summary><p>不需要。乐言输入法不会请求任何权限，不开启“完全访问”也能正常输入。完全访问只用于按键震动、语音输入和剪贴板。</p></details>
         <details><summary>乐言输入法能整句输入吗？</summary><p>能。乐言输入法支持连续输入一整句拼音，按整句给出候选，例如双拼 vu vs yn si de uu ru fa 的首选是「注重隐私的输入法」。首选里个别字不对时，点击这个字就能单独替换，其余部分无需重新选择。</p></details>
+        <details><summary>乐言输入法的整句输入准吗？</summary><p>乐言输入法用统计语言模型和 Transformer 神经网络两层模型给整句排序，并参考光标前的上文。在人民日报语料测试集上，乐言输入法的单字准确率约 96%，整句首选完全正确约 80%。全部计算都在手机本地完成。</p></details>
         <details><summary>乐言输入法怎么修改整句里的某一个字？</summary><p>点击首选里不对的字，字下方弹出替换候选，点击候选即可替换，其余部分无需重新选择；替换后自动前进到下一个字。再点击同一个字可以修改它的拼音。改好后按空格、回车或在首选上向上拖动上屏。</p></details>
         <details><summary>乐言输入法能中英混输吗？</summary><p>能。在乐言输入法里，拼音中夹带英文单词可以直接连续输入，例如 zl xq yi ge bug jq uv jc 的首选是「再修一个bug就睡觉」。</p></details>
         <details><summary>iPhone 上能使用小鹤双拼、自然码双拼吗？</summary><p>能。乐言输入法支持 8 种双拼方案：微软、小鹤、自然码、搜狗、智能ABC、拼音加加、紫光、国标。</p></details>
