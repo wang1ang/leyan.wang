@@ -3,6 +3,7 @@
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/support", "destination": "/support.html" },
     { "source": "/leyan-privacy", "destination": "/privacy.html" },
-    { "source": "/leyan-support", "destination": "/support.html" }
+    { "source": "/leyan-support", "destination": "/support.html" },
+    { "source": "/mac", "destination": "/mac.html" }
   ]
 }
