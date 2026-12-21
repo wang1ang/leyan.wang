@@ -1,9 +1,35 @@
 {
   "rewrites": [
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/support", "destination": "/support.html" },
-    { "source": "/leyan-privacy", "destination": "/privacy.html" },
-    { "source": "/leyan-support", "destination": "/support.html" },
-    { "source": "/mac", "destination": "/mac.html" }
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html"
+    },
+    {
+      "source": "/leyan-privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/leyan-support",
+      "destination": "/support.html"
+    },
+    {
+      "source": "/mac",
+      "destination": "/mac.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/t/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
